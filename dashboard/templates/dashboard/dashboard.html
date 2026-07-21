@@ -1,15 +1,79 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-<h1>Dashboard Bengkel</h1>
+{% block content %}
 
-<p>Login Berhasil 🎉</p>
+<h2 class="mb-4">
 
-<a href="{% url 'logout' %}">Logout</a>
+    Dashboard Administrator
 
-</body>
-</html>
+</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+
+        <div class="card text-center shadow">
+
+            <div class="card-body">
+
+                <h5>User</h5>
+
+                <h2>3</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-center shadow">
+
+            <div class="card-body">
+
+                <h5>Mekanik</h5>
+
+                <h2>5</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-center shadow">
+
+            <div class="card-body">
+
+                <h5>Pelanggan</h5>
+
+                <h2>20</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-center shadow">
+
+            <div class="card-body">
+
+                <h5>Servis</h5>
+
+                <h2>15</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
