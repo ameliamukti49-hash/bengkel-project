@@ -1,0 +1,520 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | AppBengkel{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="row mb-4">
+<div class="col-lg-8">
+<div class="card">
+<div class="d-flex justify-content-between align-items-center flex-wrap">
+<div>
+<h3 class="fw-bold mb-1">Selamat Datang, Admin 👋</h3>
+<p class="text-muted mb-0">Kelola seluruh aktivitas bengkel melalui dashboard AppBengkel.</p>
+</div>
+<div>
+<button class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i>Service Baru</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4">
+<div class="card bg-primary text-white">
+<div class="d-flex justify-content-between align-items-center">
+<div>
+<h6>Tanggal Hari Ini</h6>
+<h4 id="tanggalSekarang">22 Juli 2026</h4>
+</div>
+<i class="bi bi-calendar-date fs-1"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="row g-4 mb-4">
+
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Total Service</h6>
+<h2 class="counter">152</h2>
+<small class="text-success"><i class="bi bi-arrow-up"></i>8% Bulan Ini</small>
+</div>
+<div class="card-icon bg-primary-subtle text-primary">
+<i class="bi bi-tools"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Total Mekanik</h6>
+<h2 class="counter">12</h2>
+<small class="text-success">Aktif Hari Ini</small>
+</div>
+<div class="card-icon bg-success-subtle text-success">
+<i class="bi bi-person-workspace"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Total Pelanggan</h6>
+<h2 class="counter">350</h2>
+<small class="text-success">Member Aktif</small>
+</div>
+<div class="card-icon bg-warning-subtle text-warning">
+<i class="bi bi-people-fill"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Pendapatan</h6>
+<h2>Rp18,5JT</h2>
+<small class="text-success"><i class="bi bi-graph-up"></i>+15%</small>
+</div>
+<div class="card-icon bg-danger-subtle text-danger">
+<i class="bi bi-cash-stack"></i>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-8">
+<div class="card">
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h5 class="fw-bold mb-0"><i class="bi bi-graph-up-arrow me-2"></i>Grafik Pendapatan</h5>
+<select class="form-select w-auto">
+<option>2026</option>
+<option>2025</option>
+</select>
+</div>
+
+<canvas id="incomeChart" height="110"></canvas>
+
+</div>
+</div>
+
+<div class="col-lg-4">
+<div class="card">
+<h5 class="fw-bold mb-3"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Quick Menu</h5>
+
+<div class="d-grid gap-3">
+
+<a href="#" class="btn btn-primary">
+<i class="bi bi-tools me-2"></i>Tambah Service
+</a>
+
+<a href="#" class="btn btn-success">
+<i class="bi bi-box-seam me-2"></i>Tambah Sparepart
+</a>
+
+<a href="#" class="btn btn-warning text-white">
+<i class="bi bi-person-plus me-2"></i>Tambah Pelanggan
+</a>
+
+<a href="#" class="btn btn-danger">
+<i class="bi bi-receipt me-2"></i>Transaksi Baru
+</a>
+
+</div>
+
+</div>
+</div>
+
+</div>
+<div class="row g-4 mt-1">
+
+<div class="col-lg-8">
+
+<div class="card">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h5 class="fw-bold mb-0"><i class="bi bi-clock-history me-2"></i>Aktivitas Terbaru</h5>
+<a href="#" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
+</div>
+
+<div class="table-responsive">
+
+<table class="table align-middle table-hover">
+
+<thead>
+
+<tr>
+<th>Waktu</th>
+<th>Pelanggan</th>
+<th>Aktivitas</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>08:15</td>
+<td>Andi Saputra</td>
+<td>Service Ganti Oli</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>08:40</td>
+<td>Citra Dewi</td>
+<td>Tune Up</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+<tr>
+<td>09:05</td>
+<td>Dimas Putra</td>
+<td>Servis Mesin</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>09:30</td>
+<td>Eka Lestari</td>
+<td>Ganti Kampas Rem</td>
+<td><span class="badge bg-danger">Menunggu</span></td>
+</tr>
+
+<tr>
+<td>10:00</td>
+<td>Fajar Hidayat</td>
+<td>Servis Besar</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>10:25</td>
+<td>Gita Pramesti</td>
+<td>Ganti Ban</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card mb-4">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-person-badge me-2"></i>Mekanik Teraktif
+</h5>
+
+<div class="d-flex justify-content-between mb-3">
+<span>Budi</span>
+<span class="fw-bold">45 Servis</span>
+</div>
+
+<div class="progress mb-3">
+<div class="progress-bar bg-primary" style="width:90%"></div>
+</div>
+
+<div class="d-flex justify-content-between mb-3">
+<span>Andi</span>
+<span class="fw-bold">38 Servis</span>
+</div>
+
+<div class="progress mb-3">
+<div class="progress-bar bg-success" style="width:76%"></div>
+</div>
+
+<div class="d-flex justify-content-between mb-3">
+<span>Joko</span>
+<span class="fw-bold">29 Servis</span>
+</div>
+
+<div class="progress mb-3">
+<div class="progress-bar bg-warning" style="width:58%"></div>
+</div>
+
+<div class="d-flex justify-content-between">
+<span>Rudi</span>
+<span class="fw-bold">21 Servis</span>
+</div>
+
+<div class="progress">
+<div class="progress-bar bg-danger" style="width:42%"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-bullseye me-2"></i>Target Bulan Ini
+</h5>
+
+<h2 class="fw-bold text-primary">85%</h2>
+
+<div class="progress mb-3" style="height:12px;">
+<div class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width:85%"></div>
+</div>
+
+<p class="text-muted mb-0">
+Pendapatan telah mencapai <strong>Rp18.500.000</strong> dari target <strong>Rp22.000.000</strong>.
+</p>
+
+</div>
+
+</div>
+
+</div>
+<div class="row g-4 mt-1">
+
+<div class="col-lg-6">
+
+<div class="card">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h5 class="fw-bold mb-0"><i class="bi bi-pie-chart-fill me-2"></i>Status Service</h5>
+</div>
+
+<canvas id="serviceStatusChart" height="200"></canvas>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-star-fill text-warning me-2"></i>Service Terlaris
+</h5>
+
+<ul class="list-group list-group-flush">
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Ganti Oli</span>
+<span class="badge bg-primary">68</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Tune Up</span>
+<span class="badge bg-success">42</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Servis Ringan</span>
+<span class="badge bg-warning text-dark">35</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Servis Besar</span>
+<span class="badge bg-danger">21</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Ganti Ban</span>
+<span class="badge bg-info">17</span>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row g-4 mt-1">
+
+<div class="col-lg-6">
+
+<div class="card">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-box-seam-fill me-2"></i>Sparepart Terlaris
+</h5>
+
+<ul class="list-group list-group-flush">
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Oli Mesin</span>
+<span class="badge bg-success">120</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Busi</span>
+<span class="badge bg-primary">95</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Kampas Rem</span>
+<span class="badge bg-warning text-dark">76</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Filter Udara</span>
+<span class="badge bg-danger">54</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Aki</span>
+<span class="badge bg-secondary">31</span>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-calendar-event me-2"></i>Ringkasan Hari Ini
+</h5>
+
+<div class="mb-3">
+<strong>🚗 Service Selesai</strong>
+<div class="progress mt-2">
+<div class="progress-bar bg-success" style="width:80%">80%</div>
+</div>
+</div>
+
+<div class="mb-3">
+<strong>📦 Sparepart Terjual</strong>
+<div class="progress mt-2">
+<div class="progress-bar bg-primary" style="width:65%">65%</div>
+</div>
+</div>
+
+<div class="mb-3">
+<strong>💰 Pendapatan</strong>
+<div class="progress mt-2">
+<div class="progress-bar bg-warning" style="width:85%">85%</div>
+</div>
+</div>
+
+<div>
+<strong>👨‍🔧 Kehadiran Mekanik</strong>
+<div class="progress mt-2">
+<div class="progress-bar bg-info" style="width:92%">92%</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const incomeCtx=document.getElementById("incomeChart");
+
+if(incomeCtx){
+new Chart(incomeCtx,{
+type:"line",
+data:{
+labels:["Jan","Feb","Mar","Apr","Mei","Jun","Jul"],
+datasets:[{
+label:"Pendapatan",
+data:[8500000,9700000,11000000,12500000,14300000,16200000,18500000],
+borderColor:"#2563eb",
+backgroundColor:"rgba(37,99,235,.15)",
+fill:true,
+tension:.4,
+pointRadius:4
+}]
+},
+options:{
+responsive:true,
+plugins:{legend:{display:false}}
+}
+});
+}
+
+const statusCtx=document.getElementById("serviceStatusChart");
+
+if(statusCtx){
+new Chart(statusCtx,{
+type:"doughnut",
+data:{
+labels:["Selesai","Proses","Menunggu"],
+datasets:[{
+data:[120,22,10],
+backgroundColor:[
+"#22c55e",
+"#f59e0b",
+"#ef4444"
+]
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{
+position:"bottom"
+}
+}
+}
+});
+}
+
+document.querySelectorAll(".counter").forEach(counter=>{
+const target=+counter.innerText;
+let count=0;
+const speed=25;
+const update=()=>{
+if(count<target){
+count+=Math.ceil(target/40);
+counter.innerText=count>target?target:count;
+setTimeout(update,speed);
+}
+}
+counter.innerText=0;
+update();
+});
+
+const hari=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const bulan=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const sekarang=new Date();
+const teks=hari[sekarang.getDay()]+", "+sekarang.getDate()+" "+bulan[sekarang.getMonth()]+" "+sekarang.getFullYear();
+const tanggal=document.getElementById("tanggalSekarang");
+if(tanggal)tanggal.innerText=teks;
+
+</script>
+
+{% endblock %}

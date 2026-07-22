@@ -1,0 +1,453 @@
+{% extends 'base.html' %}
+
+{% block title %}Laporan Pendapatan | AppBengkel{% endblock %}
+{% block page_title %}Laporan Pendapatan{% endblock %}
+{% block breadcrumb %}Laporan Pendapatan{% endblock %}
+
+{% block content %}
+
+<div class="row g-4 mb-4">
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Total Pendapatan</h6>
+<h2>Rp18.500.000</h2>
+<small class="text-success"><i class="bi bi-arrow-up"></i>12% dari bulan lalu</small>
+</div>
+<div class="card-icon"><i class="bi bi-cash-stack"></i></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card green hover-lift">
+<div class="stat-card">
+<div>
+<h6>Pendapatan Hari Ini</h6>
+<h2>Rp850.000</h2>
+<small class="text-success">Hari Ini</small>
+</div>
+<div class="card-icon"><i class="bi bi-wallet2"></i></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card orange hover-lift">
+<div class="stat-card">
+<div>
+<h6>Total Service</h6>
+<h2>152</h2>
+<small>Service Selesai</small>
+</div>
+<div class="card-icon"><i class="bi bi-tools"></i></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card red hover-lift">
+<div class="stat-card">
+<div>
+<h6>Total Transaksi</h6>
+<h2>218</h2>
+<small>Transaksi</small>
+</div>
+<div class="card-icon"><i class="bi bi-receipt-cutoff"></i></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="row g-3">
+<div class="col-md-3">
+<label>Dari Tanggal</label>
+<input type="date" class="form-control">
+</div>
+<div class="col-md-3">
+<label>Sampai Tanggal</label>
+<input type="date" class="form-control">
+</div>
+<div class="col-md-3">
+<label>Jenis Laporan</label>
+<select class="form-select">
+<option>Semua</option>
+<option>Service</option>
+<option>Sparepart</option>
+</select>
+</div>
+<div class="col-md-3 d-grid">
+<label>&nbsp;</label>
+<button class="btn btn-primary"><i class="bi bi-search"></i> Tampilkan</button>
+</div>
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+<h4 class="fw-bold"><i class="bi bi-graph-up-arrow me-2"></i>Grafik Pendapatan</h4>
+<div class="d-flex gap-2">
+<button class="btn btn-success"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+<button class="btn btn-danger"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+<button class="btn btn-primary"><i class="bi bi-printer"></i> Print</button>
+</div>
+</div>
+<canvas id="incomeChart" height="90"></canvas>
+</div>
+
+<div class="card">
+<h4 class="fw-bold mb-4"><i class="bi bi-table me-2"></i>Data Pendapatan</h4>
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+<thead>
+<tr>
+<th>No</th>
+<th>Tanggal</th>
+<th>No Transaksi</th>
+<th>Pelanggan</th>
+<th>Jenis Service</th>
+<th>Total</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>01-07-2026</td>
+<td>TRX001</td>
+<td>Andi Saputra</td>
+<td>Ganti Oli</td>
+<td>Rp350.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>02-07-2026</td>
+<td>TRX002</td>
+<td>Budi Santoso</td>
+<td>Tune Up</td>
+<td>Rp750.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>03-07-2026</td>
+<td>TRX003</td>
+<td>Citra Dewi</td>
+<td>Servis Ringan</td>
+<td>Rp420.000</td>
+<td><span class="badge badge-warning">Pending</span></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>04-07-2026</td>
+<td>TRX004</td>
+<td>Dimas Putra</td>
+<td>Ganti Ban</td>
+<td>Rp1.250.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>05-07-2026</td>
+<td>TRX005</td>
+<td>Eka Lestari</td>
+<td>Servis Besar</td>
+<td>Rp2.150.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>06-07-2026</td>
+<td>TRX006</td>
+<td>Fajar Hidayat</td>
+<td>Ganti Kampas Rem</td>
+<td>Rp680.000</td>
+<td><span class="badge badge-warning">Pending</span></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>07-07-2026</td>
+<td>TRX007</td>
+<td>Gita Pramesti</td>
+<td>Servis AC</td>
+<td>Rp900.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>08-07-2026</td>
+<td>TRX008</td>
+<td>Hari Wijaya</td>
+<td>Balancing</td>
+<td>Rp275.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>09-07-2026</td>
+<td>TRX009</td>
+<td>Indra Saputra</td>
+<td>Ganti Aki</td>
+<td>Rp1.100.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>10-07-2026</td>
+<td>TRX010</td>
+<td>Joko Prasetyo</td>
+<td>Servis Ringan</td>
+<td>Rp450.000</td>
+<td><span class="badge badge-danger">Belum Bayar</span></td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>11-07-2026</td>
+<td>TRX011</td>
+<td>Kevin Nugraha</td>
+<td>Ganti Oli</td>
+<td>Rp325.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>12-07-2026</td>
+<td>TRX012</td>
+<td>Lina Kartika</td>
+<td>Tune Up</td>
+<td>Rp780.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>13-07-2026</td>
+<td>TRX013</td>
+<td>Maria Angelina</td>
+<td>Ganti Filter Udara</td>
+<td>Rp285.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>14-07-2026</td>
+<td>TRX014</td>
+<td>Nanda Prakoso</td>
+<td>Servis Besar</td>
+<td>Rp2.400.000</td>
+<td><span class="badge badge-warning">Pending</span></td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>15-07-2026</td>
+<td>TRX015</td>
+<td>Olivia Putri</td>
+<td>Ganti Ban</td>
+<td>Rp1.350.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+<tr>
+<td>16</td>
+<td>16-07-2026</td>
+<td>TRX016</td>
+<td>Putra Mahendra</td>
+<td>Servis AC</td>
+<td>Rp950.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>17</td>
+<td>17-07-2026</td>
+<td>TRX017</td>
+<td>Rina Safitri</td>
+<td>Balancing</td>
+<td>Rp300.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>18</td>
+<td>18-07-2026</td>
+<td>TRX018</td>
+<td>Siti Nurhaliza</td>
+<td>Servis Ringan</td>
+<td>Rp475.000</td>
+<td><span class="badge badge-warning">Pending</span></td>
+</tr>
+
+<tr>
+<td>19</td>
+<td>19-07-2026</td>
+<td>TRX019</td>
+<td>Tono Wijaya</td>
+<td>Ganti Oli</td>
+<td>Rp325.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+<tr>
+<td>20</td>
+<td>20-07-2026</td>
+<td>TRX020</td>
+<td>Yusuf Hidayat</td>
+<td>Servis Besar</td>
+<td>Rp2.750.000</td>
+<td><span class="badge badge-success">Lunas</span></td>
+</tr>
+
+</tbody>
+
+<tfoot>
+
+<tr class="table-primary fw-bold">
+
+<td colspan="5" class="text-end">TOTAL PENDAPATAN</td>
+
+<td>Rp18.500.000</td>
+
+<td><span class="badge bg-success">Selesai</span></td>
+
+</tr>
+
+</tfoot>
+
+</table>
+
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-4 flex-wrap">
+
+<p class="text-muted mb-0">
+Menampilkan 1-20 dari 218 transaksi
+</p>
+
+<nav>
+
+<ul class="pagination mb-0">
+
+<li class="page-item disabled">
+<a class="page-link" href="#">Previous</a>
+</li>
+
+<li class="page-item active">
+<a class="page-link" href="#">1</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">2</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">3</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">Next</a>
+</li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx=document.getElementById("incomeChart");
+
+if(ctx){
+
+new Chart(ctx,{
+
+type:"line",
+
+data:{
+
+labels:["Jan","Feb","Mar","Apr","Mei","Jun","Jul"],
+
+datasets:[{
+
+label:"Pendapatan",
+
+data:[8500000,9700000,11000000,12500000,14300000,16200000,18500000],
+
+borderColor:"#2563eb",
+
+backgroundColor:"rgba(37,99,235,.15)",
+
+fill:true,
+
+tension:.4,
+
+pointRadius:5,
+
+pointBackgroundColor:"#2563eb"
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{display:false}
+
+},
+
+scales:{
+
+y:{
+
+beginAtZero:true,
+
+ticks:{
+
+callback:function(value){
+
+return "Rp "+value.toLocaleString("id-ID");
+
+}
+
+}
+
+}
+
+}
+
+}
+
+});
+
+}
+
+</script>
+
+{% endblock %}

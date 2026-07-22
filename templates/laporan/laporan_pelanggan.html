@@ -1,0 +1,445 @@
+{% extends 'base.html' %}
+
+{% block title %}Laporan Pelanggan | AppBengkel{% endblock %}
+{% block page_title %}Laporan Pelanggan{% endblock %}
+{% block breadcrumb %}Laporan Pelanggan{% endblock %}
+
+{% block content %}
+
+<!-- CARD -->
+<div class="row g-4 mb-4">
+
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Total Pelanggan</h6>
+<h2 class="counter">350</h2>
+<small class="text-success"><i class="bi bi-arrow-up"></i>12%</small>
+</div>
+<div class="card-icon">
+<i class="bi bi-people-fill"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card orange hover-lift">
+<div class="stat-card">
+<div>
+<h6>Pelanggan Baru</h6>
+<h2 class="counter">28</h2>
+<small class="text-success">Bulan Ini</small>
+</div>
+<div class="card-icon">
+<i class="bi bi-person-plus-fill"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card green hover-lift">
+<div class="stat-card">
+<div>
+<h6>Pelanggan Aktif</h6>
+<h2 class="counter">310</h2>
+<small class="text-success">Aktif</small>
+</div>
+<div class="card-icon">
+<i class="bi bi-person-check-fill"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card red hover-lift">
+<div class="stat-card">
+<div>
+<h6>Tidak Aktif</h6>
+<h2 class="counter">40</h2>
+<small class="text-danger">Non Aktif</small>
+</div>
+<div class="card-icon">
+<i class="bi bi-person-x-fill"></i>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- FILTER -->
+<div class="card mb-4">
+
+<div class="row g-3 align-items-end">
+
+<div class="col-md-3">
+<label>Dari Tanggal</label>
+<input type="date" class="form-control">
+</div>
+
+<div class="col-md-3">
+<label>Sampai</label>
+<input type="date" class="form-control">
+</div>
+
+<div class="col-md-3">
+<label>Status</label>
+<select class="form-select">
+<option>Semua</option>
+<option>Aktif</option>
+<option>Tidak Aktif</option>
+</select>
+</div>
+
+<div class="col-md-3 d-grid">
+<button class="btn btn-primary">
+<i class="bi bi-search"></i> Tampilkan
+</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- TABEL -->
+<div class="card">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+<h4 class="fw-bold">
+<i class="bi bi-table"></i>
+Data Laporan Pelanggan
+</h4>
+
+<div class="d-flex gap-2">
+
+<button class="btn btn-success">
+<i class="bi bi-file-earmark-excel"></i>
+Excel
+</button>
+
+<button class="btn btn-danger">
+<i class="bi bi-file-earmark-pdf"></i>
+PDF
+</button>
+
+<button class="btn btn-primary">
+<i class="bi bi-printer"></i>
+Print
+</button>
+
+</div>
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle">
+
+<thead>
+
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>No HP</th>
+<th>Email</th>
+<th>Alamat</th>
+<th>Total Service</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>1</td>
+<td>Andi Saputra</td>
+<td>081234567890</td>
+<td>andi@gmail.com</td>
+<td>Bandung</td>
+<td>12</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Budi Santoso</td>
+<td>082345678901</td>
+<td>budi@gmail.com</td>
+<td>Jakarta</td>
+<td>9</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Citra Dewi</td>
+<td>083456789012</td>
+<td>citra@gmail.com</td>
+<td>Surabaya</td>
+<td>4</td>
+<td><span class="badge badge-warning">Baru</span></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Dimas Putra</td>
+<td>084567890123</td>
+<td>dimas@gmail.com</td>
+<td>Semarang</td>
+<td>17</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Eka Lestari</td>
+<td>085678901234</td>
+<td>eka@gmail.com</td>
+<td>Yogyakarta</td>
+<td>1</td>
+<td><span class="badge badge-danger">Tidak Aktif</span></td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Fajar Hidayat</td>
+<td>086789012345</td>
+<td>fajar@gmail.com</td>
+<td>Malang</td>
+<td>8</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Gita Pramesti</td>
+<td>087890123456</td>
+<td>gita@gmail.com</td>
+<td>Solo</td>
+<td>2</td>
+<td><span class="badge badge-warning">Baru</span></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Hari Wijaya</td>
+<td>088901234567</td>
+<td>hari@gmail.com</td>
+<td>Bekasi</td>
+<td>15</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<nav>
+
+<ul class="pagination justify-content-end mt-3">
+
+<li class="page-item disabled">
+<a class="page-link">Previous</a>
+</li>
+
+<li class="page-item active">
+<a class="page-link">1</a>
+</li>
+
+<li class="page-item">
+<a class="page-link">2</a>
+</li>
+
+<li class="page-item">
+<a class="page-link">3</a>
+</li>
+
+<li class="page-item">
+<a class="page-link">Next</a>
+</li>
+
+</ul>
+
+</nav>
+
+</div>
+<tr>
+<td>9</td>
+<td>Indra Saputra</td>
+<td>089123456789</td>
+<td>indra@gmail.com</td>
+<td>Bogor</td>
+<td>7</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Joko Prasetyo</td>
+<td>081298765432</td>
+<td>joko@gmail.com</td>
+<td>Depok</td>
+<td>5</td>
+<td><span class="badge badge-warning">Baru</span></td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>Kevin Nugraha</td>
+<td>081377788899</td>
+<td>kevin@gmail.com</td>
+<td>Tangerang</td>
+<td>11</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>Lina Kartika</td>
+<td>081344455566</td>
+<td>lina@gmail.com</td>
+<td>Bandung</td>
+<td>2</td>
+<td><span class="badge badge-danger">Tidak Aktif</span></td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>Maria Angelina</td>
+<td>081377766611</td>
+<td>maria@gmail.com</td>
+<td>Surabaya</td>
+<td>14</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>Nanda Prakoso</td>
+<td>081355588899</td>
+<td>nanda@gmail.com</td>
+<td>Malang</td>
+<td>6</td>
+<td><span class="badge badge-warning">Baru</span></td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>Olivia Putri</td>
+<td>081366677788</td>
+<td>olivia@gmail.com</td>
+<td>Semarang</td>
+<td>9</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+<tr>
+<td>16</td>
+<td>Putra Mahendra</td>
+<td>081388899900</td>
+<td>putra@gmail.com</td>
+<td>Bekasi</td>
+<td>3</td>
+<td><span class="badge badge-warning">Baru</span></td>
+</tr>
+
+<tr>
+<td>17</td>
+<td>Rina Safitri</td>
+<td>081399988877</td>
+<td>rina@gmail.com</td>
+<td>Solo</td>
+<td>13</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+<tr>
+<td>18</td>
+<td>Siti Nurhaliza</td>
+<td>081355511122</td>
+<td>siti@gmail.com</td>
+<td>Yogyakarta</td>
+<td>4</td>
+<td><span class="badge badge-danger">Tidak Aktif</span></td>
+</tr>
+
+<tr>
+<td>19</td>
+<td>Tono Wijaya</td>
+<td>081344422233</td>
+<td>tono@gmail.com</td>
+<td>Cirebon</td>
+<td>10</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+<tr>
+<td>20</td>
+<td>Yusuf Hidayat</td>
+<td>081322211199</td>
+<td>yusuf@gmail.com</td>
+<td>Jakarta</td>
+<td>16</td>
+<td><span class="badge badge-success">Aktif</span></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+
+<p class="text-muted mb-0">
+Menampilkan 1 sampai 20 dari 350 data pelanggan
+</p>
+
+<nav>
+
+<ul class="pagination mb-0">
+
+<li class="page-item disabled">
+<a class="page-link" href="#">Previous</a>
+</li>
+
+<li class="page-item active">
+<a class="page-link" href="#">1</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">2</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">3</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">4</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">5</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">Next</a>
+</li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</div>
+{% endblock %}
