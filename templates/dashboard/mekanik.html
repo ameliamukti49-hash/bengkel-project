@@ -1,0 +1,914 @@
+{% extends 'base.html' %}
+
+{% block title %}Data Mekanik | AppBengkel{% endblock %}
+{% block page_title %}Data Mekanik{% endblock %}
+{% block breadcrumb %}Mekanik{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="row mb-4">
+
+    <div class="col-lg-8">
+
+        <div class="card">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                <div>
+                    <h3 class="fw-bold mb-1">
+                        Data Mekanik 👨‍🔧
+                    </h3>
+
+                    <p class="text-muted mb-0">
+                        Kelola seluruh mekanik yang bekerja di bengkel AppBengkel.
+                    </p>
+                </div>
+
+                <div>
+                    <button class="btn btn-primary">
+                        <i class="bi bi-person-plus-fill me-2"></i>
+                        Tambah Mekanik
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card bg-success text-white">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h6>Total Mekanik Aktif</h6>
+                    <h2 class="counter">12</h2>
+                </div>
+
+                <i class="bi bi-person-workspace fs-1"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- STATISTIK -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card hover-lift">
+
+            <div class="stat-card">
+
+                <div>
+                    <h6>Total Mekanik</h6>
+                    <h2 class="counter">12</h2>
+                    <small class="text-success">
+                        Seluruh Data Mekanik
+                    </small>
+                </div>
+
+                <div class="card-icon bg-primary-subtle text-primary">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card hover-lift">
+
+            <div class="stat-card">
+
+                <div>
+                    <h6>Aktif Hari Ini</h6>
+                    <h2 class="counter">10</h2>
+                    <small class="text-success">
+                        Hadir Hari Ini
+                    </small>
+                </div>
+
+                <div class="card-icon bg-success-subtle text-success">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card hover-lift">
+
+            <div class="stat-card">
+
+                <div>
+                    <h6>Cuti</h6>
+                    <h2 class="counter">1</h2>
+                    <small class="text-warning">
+                        Sedang Libur
+                    </small>
+                </div>
+
+                <div class="card-icon bg-warning-subtle text-warning">
+                    <i class="bi bi-calendar-event-fill"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card hover-lift">
+
+            <div class="stat-card">
+
+                <div>
+                    <h6>Senior</h6>
+                    <h2 class="counter">4</h2>
+                    <small class="text-primary">
+                        Mekanik Senior
+                    </small>
+                </div>
+
+                <div class="card-icon bg-danger-subtle text-danger">
+                    <i class="bi bi-award-fill"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SEARCH + FILTER -->
+
+<div class="card mb-4">
+
+    <div class="row g-3">
+
+        <div class="col-lg-8">
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="form-control"
+                    placeholder="Cari nama mekanik..."
+                >
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <select class="form-select">
+
+                <option>Semua Status</option>
+                <option>Aktif</option>
+                <option>Cuti</option>
+                <option>Tidak Aktif</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TABEL MEKANIK -->
+
+<div class="card">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-person-lines-fill me-2"></i>
+            Daftar Mekanik
+        </h5>
+
+        <span class="badge bg-primary">
+            12 Data
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Mekanik</th>
+                    <th>Spesialis</th>
+                    <th>No HP</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>MK001</td>
+                    <td>Budi Santoso</td>
+                    <td>Servis Mesin</td>
+                    <td>081234567890</td>
+                    <td>
+                        <span class="badge bg-success">
+                            Aktif
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>MK002</td>
+                    <td>Andi Pratama</td>
+                    <td>Kelistrikan</td>
+                    <td>081298765432</td>
+                    <td>
+                        <span class="badge bg-success">
+                            Aktif
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>MK003</td>
+                    <td>Joko Susilo</td>
+                    <td>Tune Up</td>
+                    <td>081377788899</td>
+                    <td>
+                        <span class="badge bg-success">
+                            Aktif
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>MK004</td>
+                    <td>Rudi Hartono</td>
+                    <td>Ganti Oli</td>
+                    <td>081355544433</td>
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            Cuti
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>MK005</td>
+                    <td>Agus Saputra</td>
+                    <td>Kaki-Kaki</td>
+                    <td>081366677788</td>
+                    <td>
+                        <span class="badge bg-success">
+                            Aktif
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+</div>
+
+<!-- PERFORMA & RANKING -->
+
+<div class="row g-4 mt-1">
+
+    <!-- Grafik Performa -->
+
+    <div class="col-lg-8">
+
+        <div class="card">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-bar-chart-line-fill me-2"></i>
+                    Performa Mekanik
+                </h5>
+
+                <select class="form-select w-auto">
+                    <option>Bulan Ini</option>
+                    <option>Bulan Lalu</option>
+                </select>
+
+            </div>
+
+            <canvas id="mekanikChart" height="110"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- Mekanik Terbaik -->
+
+    <div class="col-lg-4">
+
+        <div class="card">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-trophy-fill text-warning me-2"></i>
+                Mekanik Terbaik
+            </h5>
+
+            <div class="text-center">
+
+                <div class="display-4 text-warning">
+                    🏆
+                </div>
+
+                <h4 class="fw-bold mt-2">
+                    Budi Santoso
+                </h4>
+
+                <p class="text-muted">
+                    45 Service Selesai Bulan Ini
+                </p>
+
+                <span class="badge bg-success fs-6">
+                    Top Performer
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DATA MEKANIK LANJUTAN -->
+
+<div class="card mt-4">
+
+    <div class="card-header bg-white">
+
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-list-check me-2"></i>
+            Data Mekanik Lanjutan
+        </h5>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <tbody>
+
+                <tr>
+                    <td>MK006</td>
+                    <td>Dimas Saputra</td>
+                    <td>Body Repair</td>
+                    <td>081355511122</td>
+                    <td>
+                        <span class="badge bg-success">Aktif</span>
+                    </td>
+                    <td>
+                        <div class="dropdown">
+
+                            <button class="btn btn-sm btn-light border"
+                                    data-bs-toggle="dropdown">
+
+                                <i class="bi bi-three-dots"></i>
+
+                            </button>
+
+                            <ul class="dropdown-menu">
+
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="bi bi-eye me-2"></i>Detail
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="bi bi-pencil-square me-2"></i>Edit
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-danger" href="#">
+                                        <i class="bi bi-trash me-2"></i>Hapus
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>MK007</td>
+                    <td>Fajar Nugroho</td>
+                    <td>Kelistrikan</td>
+                    <td>081366677700</td>
+                    <td>
+                        <span class="badge bg-success">Aktif</span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>MK008</td>
+                    <td>Rizki Maulana</td>
+                    <td>Tune Up</td>
+                    <td>081399911122</td>
+                    <td>
+                        <span class="badge bg-success">Aktif</span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>MK009</td>
+                    <td>Hendra Wijaya</td>
+                    <td>Mesin</td>
+                    <td>081344455566</td>
+                    <td>
+                        <span class="badge bg-danger">
+                            Tidak Aktif
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>MK010</td>
+                    <td>Yoga Prasetyo</td>
+                    <td>Kaki-Kaki</td>
+                    <td>081377766655</td>
+                    <td>
+                        <span class="badge bg-success">
+                            Aktif
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- RANKING MEKANIK -->
+
+<div class="row g-4 mt-1">
+
+    <div class="col-lg-6">
+
+        <div class="card">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-award-fill text-primary me-2"></i>
+                Ranking Mekanik
+            </h5>
+
+            <div class="d-flex justify-content-between mb-2">
+                <span>🥇 Budi Santoso</span>
+                <strong>45 Servis</strong>
+            </div>
+
+            <div class="progress mb-3">
+                <div class="progress-bar bg-primary" style="width:90%"></div>
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+                <span>🥈 Andi Pratama</span>
+                <strong>38 Servis</strong>
+            </div>
+
+            <div class="progress mb-3">
+                <div class="progress-bar bg-success" style="width:76%"></div>
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+                <span>🥉 Joko Susilo</span>
+                <strong>31 Servis</strong>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar bg-warning" style="width:62%"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="card">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Produktivitas Tim
+            </h5>
+
+            <div class="mb-3">
+                <strong>Target Service</strong>
+
+                <div class="progress mt-2">
+                    <div class="progress-bar bg-success"
+                         style="width:85%">
+                        85%
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <strong>Kehadiran Mekanik</strong>
+
+                <div class="progress mt-2">
+                    <div class="progress-bar bg-primary"
+                         style="width:92%">
+                        92%
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <strong>Kepuasan Pelanggan</strong>
+
+                <div class="progress mt-2">
+                    <div class="progress-bar bg-warning"
+                         style="width:88%">
+                        88%
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div> 
+<!-- =========================
+DATA MEKANIK TERAKHIR
+========================= -->
+
+<div class="card mt-4">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <tbody>
+
+                <tr>
+                    <td>MK011</td>
+                    <td>Rahmat Hidayat</td>
+                    <td>Servis Mesin</td>
+                    <td>081388877766</td>
+                    <td>
+                        <span class="badge bg-success">
+                            Aktif
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary detail-btn"
+                                data-id="MK011"
+                                data-nama="Rahmat Hidayat"
+                                data-spesialis="Servis Mesin"
+                                data-telepon="081388877766"
+                                data-status="Aktif">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>MK012</td>
+                    <td>Dewa Prakoso</td>
+                    <td>Kelistrikan</td>
+                    <td>081322211199</td>
+                    <td>
+                        <span class="badge bg-success">
+                            Aktif
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary detail-btn"
+                                data-id="MK012"
+                                data-nama="Dewa Prakoso"
+                                data-spesialis="Kelistrikan"
+                                data-telepon="081322211199"
+                                data-status="Aktif">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="card-footer bg-light d-flex justify-content-between align-items-center">
+
+        <small class="text-muted">
+            Menampilkan 12 Data Mekanik
+        </small>
+
+        <nav>
+
+            <ul class="pagination pagination-sm mb-0">
+
+                <li class="page-item disabled">
+                    <a class="page-link">Previous</a>
+                </li>
+
+                <li class="page-item active">
+                    <a class="page-link">1</a>
+                </li>
+
+                <li class="page-item">
+                    <a class="page-link">2</a>
+                </li>
+
+                <li class="page-item">
+                    <a class="page-link">Next</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+MODAL DETAIL MEKANIK
+========================= -->
+
+<div class="modal fade" id="detailModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow-lg">
+
+            <div class="modal-header bg-primary text-white">
+
+                <h5 class="modal-title">
+                    <i class="bi bi-person-badge-fill me-2"></i>
+                    Detail Mekanik
+                </h5>
+
+                <button class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="text-center mb-3">
+
+                    <div class="bg-primary text-white rounded-circle d-inline-flex
+                                justify-content-center align-items-center"
+                         style="width:80px;height:80px;font-size:30px;">
+
+                        <i class="bi bi-person-fill"></i>
+
+                    </div>
+
+                </div>
+
+                <table class="table">
+
+                    <tr>
+                        <th width="35%">ID</th>
+                        <td id="idMekanik"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Nama</th>
+                        <td id="namaMekanik"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Spesialis</th>
+                        <td id="spesialisMekanik"></td>
+                    </tr>
+
+                    <tr>
+                        <th>No HP</th>
+                        <td id="teleponMekanik"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Status</th>
+                        <td id="statusMekanik"></td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block js %}
+
+<script>
+
+/* =========================
+SEARCH REAL TIME
+========================= */
+
+const searchInput =
+document.getElementById("searchInput");
+
+if(searchInput){
+
+searchInput.addEventListener("keyup",function(){
+
+let keyword =
+this.value.toLowerCase();
+
+let rows =
+document.querySelectorAll("tbody tr");
+
+rows.forEach(row=>{
+
+let text =
+row.textContent.toLowerCase();
+
+row.style.display =
+text.includes(keyword)
+? ""
+: "none";
+
+});
+
+});
+
+}
+
+
+/* =========================
+MODAL DETAIL
+========================= */
+
+const detailButtons =
+document.querySelectorAll(".detail-btn");
+
+detailButtons.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+document.getElementById("idMekanik")
+.innerText = btn.dataset.id;
+
+document.getElementById("namaMekanik")
+.innerText = btn.dataset.nama;
+
+document.getElementById("spesialisMekanik")
+.innerText = btn.dataset.spesialis;
+
+document.getElementById("teleponMekanik")
+.innerText = btn.dataset.telepon;
+
+document.getElementById("statusMekanik")
+.innerText = btn.dataset.status;
+
+new bootstrap.Modal(
+document.getElementById("detailModal")
+).show();
+
+});
+
+});
+
+
+/* =========================
+COUNTER ANIMATION
+========================= */
+
+document.querySelectorAll(".counter")
+.forEach(counter=>{
+
+const target =
++counter.innerText;
+
+let count = 0;
+
+counter.innerText = 0;
+
+const update = ()=>{
+
+if(count < target){
+
+count += Math.ceil(target/40);
+
+counter.innerText =
+count > target
+? target
+: count;
+
+setTimeout(update,25);
+
+}
+
+};
+
+update();
+
+});
+
+</script>
+{% endblock %}

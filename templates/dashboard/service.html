@@ -1,0 +1,604 @@
+{% extends 'base.html' %}
+
+{% block title %}Data Service | AppBengkel{% endblock %}
+{% block page_title %}Data Service{% endblock %}
+{% block breadcrumb %}Service{% endblock %}
+
+{% block content %}
+
+<div class="row mb-4">
+<div class="col-lg-8">
+<div class="card">
+<div class="d-flex justify-content-between align-items-center flex-wrap">
+<div>
+<h3 class="fw-bold mb-1">Data Service 🔧</h3>
+<p class="text-muted mb-0">Kelola seluruh data service kendaraan bengkel.</p>
+</div>
+<div>
+<button class="btn btn-primary">
+<i class="bi bi-plus-circle me-2"></i>Tambah Service
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4">
+<div class="card bg-primary text-white">
+<div class="d-flex justify-content-between align-items-center">
+<div>
+<h6>Total Service</h6>
+<h2 class="counter">152</h2>
+</div>
+<i class="bi bi-tools fs-1"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="row g-4 mb-4">
+
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Hari Ini</h6>
+<h2 class="counter">24</h2>
+<small class="text-success">Service Masuk</small>
+</div>
+<div class="card-icon bg-success-subtle text-success">
+<i class="bi bi-calendar-check"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Selesai</h6>
+<h2 class="counter">120</h2>
+<small class="text-success">Berhasil Dikerjakan</small>
+</div>
+<div class="card-icon bg-primary-subtle text-primary">
+<i class="bi bi-check-circle-fill"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Proses</h6>
+<h2 class="counter">22</h2>
+<small class="text-warning">Sedang Dikerjakan</small>
+</div>
+<div class="card-icon bg-warning-subtle text-warning">
+<i class="bi bi-hourglass-split"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Menunggu</h6>
+<h2 class="counter">10</h2>
+<small class="text-danger">Belum Diproses</small>
+</div>
+<div class="card-icon bg-danger-subtle text-danger">
+<i class="bi bi-exclamation-circle-fill"></i>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="card mb-4">
+<div class="input-group">
+<span class="input-group-text">
+<i class="bi bi-search"></i>
+</span>
+<input type="text" id="searchInput" class="form-control" placeholder="Cari pelanggan atau service...">
+</div>
+</div>
+
+<div class="card">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h5 class="fw-bold mb-0">
+<i class="bi bi-tools me-2"></i>Daftar Service
+</h5>
+<span class="badge bg-primary">12 Data</span>
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Pelanggan</th>
+<th>Kendaraan</th>
+<th>Jenis Service</th>
+<th>Mekanik</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>SRV001</td>
+<td>Andi Saputra</td>
+<td>Honda Beat</td>
+<td>Ganti Oli</td>
+<td>Budi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>SRV002</td>
+<td>Citra Dewi</td>
+<td>Yamaha NMAX</td>
+<td>Tune Up</td>
+<td>Joko</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+<tr>
+<td>SRV003</td>
+<td>Dimas Putra</td>
+<td>Vario 160</td>
+<td>Servis Mesin</td>
+<td>Andi</td>
+<td><span class="badge bg-danger">Menunggu</span></td>
+</tr>
+
+<tr>
+<td>SRV004</td>
+<td>Fajar Hidayat</td>
+<td>Aerox</td>
+<td>Ganti Ban</td>
+<td>Budi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>SRV005</td>
+<td>Gita Pramesti</td>
+<td>PCX</td>
+<td>Tune Up</td>
+<td>Rudi</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+<tr>
+<td>SRV006</td>
+<td>Yoga Prasetyo</td>
+<td>CBR150R</td>
+<td>Servis Besar</td>
+<td>Joko</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>SRV007</td>
+<td>Rina Lestari</td>
+<td>Scoopy</td>
+<td>Ganti Oli</td>
+<td>Budi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>SRV008</td>
+<td>Rahmat</td>
+<td>Beat Street</td>
+<td>Kelistrikan</td>
+<td>Andi</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+<tr>
+<td>SRV009</td>
+<td>Agus</td>
+<td>Lexi</td>
+<td>Servis Ringan</td>
+<td>Joko</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>SRV010</td>
+<td>Rudi</td>
+<td>NMAX</td>
+<td>Tune Up</td>
+<td>Budi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>SRV011</td>
+<td>Dewi</td>
+<td>Vario</td>
+<td>Ganti Kampas Rem</td>
+<td>Andi</td>
+<td><span class="badge bg-danger">Menunggu</span></td>
+</tr>
+
+<tr>
+<td>SRV012</td>
+<td>Putri</td>
+<td>Beat Deluxe</td>
+<td>Servis Mesin</td>
+<td>Joko</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="card-footer bg-light d-flex justify-content-between align-items-center">
+<small class="text-muted">Menampilkan 12 Data Service</small>
+<ul class="pagination pagination-sm mb-0">
+<li class="page-item active"><a class="page-link">1</a></li>
+<li class="page-item"><a class="page-link">2</a></li>
+<li class="page-item"><a class="page-link">Next</a></li>
+</ul>
+</div>
+
+</div>
+
+<div class="card mt-4">
+<h5 class="fw-bold mb-3">
+<i class="bi bi-bar-chart-fill me-2"></i>Grafik Service Mingguan
+</h5>
+<canvas id="serviceChart" height="100"></canvas>
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const chart=document.getElementById("serviceChart");
+
+if(chart){
+new Chart(chart,{
+type:"bar",
+data:{
+labels:["Sen","Sel","Rab","Kam","Jum","Sab"],
+datasets:[{
+label:"Jumlah Service",
+data:[15,22,18,30,25,35],
+backgroundColor:"#2563eb"
+}]
+},
+options:{
+responsive:true,
+plugins:{legend:{display:false}}
+}
+});
+}
+
+document.querySelectorAll(".counter").forEach(counter=>{
+const target=+counter.innerText;
+let count=0;
+
+counter.innerText=0;
+
+const update=()=>{
+if(count<target){
+count+=Math.ceil(target/40);
+counter.innerText=count>target?target:count;
+setTimeout(update,25);
+}
+};
+
+update();
+});
+
+document.getElementById("searchInput")
+.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+document.querySelectorAll("tbody tr")
+.forEach(row=>{
+
+row.style.display=
+row.textContent.toLowerCase().includes(value)
+? ""
+: "none";
+
+});
+
+});
+const income=document.getElementById("incomeChart");
+
+if(income){
+
+new Chart(income,{
+type:"line",
+data:{
+labels:["Jan","Feb","Mar","Apr","Mei","Jun","Jul"],
+datasets:[{
+label:"Pendapatan",
+data:[
+8500000,
+9700000,
+11000000,
+12500000,
+14300000,
+16200000,
+18500000
+],
+borderColor:"#2563eb",
+backgroundColor:"rgba(37,99,235,.15)",
+fill:true,
+tension:.4
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{
+display:false
+}
+}
+}
+});
+
+}
+</script>
+<div class="row g-4 mt-1">
+
+<div class="col-lg-4">
+
+<div class="card">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-trophy-fill text-warning me-2"></i>
+Mekanik Terbaik Bulan Ini
+</h5>
+
+<div class="text-center">
+
+<div class="display-3">🏆</div>
+
+<h4 class="fw-bold">Budi Santoso</h4>
+
+<p class="text-muted">
+45 Service Selesai
+</p>
+
+<span class="badge bg-success">
+Top Performer
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-8">
+
+<div class="card">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-cash-coin me-2"></i>
+Pendapatan Service
+</h5>
+
+<canvas id="incomeChart" height="120"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row g-4 mt-1">
+
+<div class="col-lg-6">
+
+<div class="card">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+<h5 class="fw-bold mb-0">
+<i class="bi bi-clock-history me-2"></i>
+Aktivitas Terbaru
+</h5>
+
+<a href="#" class="btn btn-sm btn-outline-primary">
+Lihat Semua
+</a>
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle">
+
+<thead>
+<tr>
+<th>Jam</th>
+<th>Pelanggan</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>08:15</td>
+<td>Andi Saputra</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>09:10</td>
+<td>Citra Dewi</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+<tr>
+<td>10:20</td>
+<td>Dimas Putra</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>11:05</td>
+<td>Rahmat</td>
+<td><span class="badge bg-danger">Menunggu</span></td>
+</tr>
+
+<tr>
+<td>12:30</td>
+<td>Yoga Prasetyo</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-star-fill text-warning me-2"></i>
+Service Terlaris
+</h5>
+
+<ul class="list-group list-group-flush">
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Ganti Oli</span>
+<span class="badge bg-primary">68</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Tune Up</span>
+<span class="badge bg-success">42</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Servis Ringan</span>
+<span class="badge bg-warning text-dark">35</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Servis Besar</span>
+<span class="badge bg-danger">21</span>
+</li>
+
+<li class="list-group-item d-flex justify-content-between">
+<span>Kelistrikan</span>
+<span class="badge bg-info">18</span>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row g-4 mt-1">
+
+<div class="col-lg-6">
+
+<div class="card">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-speedometer2 me-2"></i>
+Target Service Bulan Ini
+</h5>
+
+<h2 class="fw-bold text-primary">
+85%
+</h2>
+
+<div class="progress mb-3" style="height:12px;">
+<div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+style="width:85%">
+</div>
+</div>
+
+<p class="text-muted mb-0">
+128 service selesai dari target 150 service.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-people-fill me-2"></i>
+Performa Mekanik
+</h5>
+
+<div class="d-flex justify-content-between mb-2">
+<span>Budi</span>
+<span>45 Service</span>
+</div>
+
+<div class="progress mb-3">
+<div class="progress-bar bg-primary" style="width:90%"></div>
+</div>
+
+<div class="d-flex justify-content-between mb-2">
+<span>Andi</span>
+<span>38 Service</span>
+</div>
+
+<div class="progress mb-3">
+<div class="progress-bar bg-success" style="width:76%"></div>
+</div>
+
+<div class="d-flex justify-content-between mb-2">
+<span>Joko</span>
+<span>29 Service</span>
+</div>
+
+<div class="progress">
+<div class="progress-bar bg-warning" style="width:58%"></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

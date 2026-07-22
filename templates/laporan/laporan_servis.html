@@ -1,0 +1,426 @@
+{% extends 'base.html' %}
+
+{% block title %}Laporan Servis | AppBengkel{% endblock %}
+{% block page_title %}Laporan Servis{% endblock %}
+{% block breadcrumb %}Laporan Servis{% endblock %}
+
+{% block content %}
+
+<div class="row g-4 mb-4">
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Total Servis</h6>
+<h2>152</h2>
+<small class="text-success"><i class="bi bi-arrow-up"></i>8% dari bulan lalu</small>
+</div>
+<div class="card-icon"><i class="bi bi-tools"></i></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card green hover-lift">
+<div class="stat-card">
+<div>
+<h6>Servis Hari Ini</h6>
+<h2>12</h2>
+<small class="text-success">Selesai</small>
+</div>
+<div class="card-icon"><i class="bi bi-check-circle-fill"></i></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card orange hover-lift">
+<div class="stat-card">
+<div>
+<h6>Masih Proses</h6>
+<h2>8</h2>
+<small class="text-warning">Dikerjakan</small>
+</div>
+<div class="card-icon"><i class="bi bi-hourglass-split"></i></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card red hover-lift">
+<div class="stat-card">
+<div>
+<h6>Belum Dikerjakan</h6>
+<h2>5</h2>
+<small class="text-danger">Menunggu</small>
+</div>
+<div class="card-icon"><i class="bi bi-exclamation-circle-fill"></i></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="row g-3">
+<div class="col-md-3">
+<label>Dari Tanggal</label>
+<input type="date" class="form-control">
+</div>
+
+<div class="col-md-3">
+<label>Sampai Tanggal</label>
+<input type="date" class="form-control">
+</div>
+
+<div class="col-md-3">
+<label>Status Servis</label>
+<select class="form-select">
+<option>Semua</option>
+<option>Selesai</option>
+<option>Proses</option>
+<option>Menunggu</option>
+</select>
+</div>
+
+<div class="col-md-3 d-grid">
+<label>&nbsp;</label>
+<button class="btn btn-primary"><i class="bi bi-search"></i> Tampilkan</button>
+</div>
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+<h4 class="fw-bold"><i class="bi bi-bar-chart-line me-2"></i>Grafik Servis Bulanan</h4>
+<div class="d-flex gap-2">
+<button class="btn btn-success"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+<button class="btn btn-danger"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+<button class="btn btn-primary"><i class="bi bi-printer"></i> Print</button>
+</div>
+</div>
+
+<canvas id="serviceChart" height="90"></canvas>
+
+</div>
+
+<div class="card">
+
+<h4 class="fw-bold mb-4">
+<i class="bi bi-table me-2"></i>Data Laporan Servis
+</h4>
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle">
+
+<thead>
+
+<tr>
+<th>No</th>
+<th>Tanggal</th>
+<th>No Servis</th>
+<th>Pelanggan</th>
+<th>Kendaraan</th>
+<th>Jenis Servis</th>
+<th>Mekanik</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+<tr>
+<td>1</td>
+<td>01-07-2026</td>
+<td>SRV001</td>
+<td>Andi Saputra</td>
+<td>Honda Beat</td>
+<td>Ganti Oli</td>
+<td>Budi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>02-07-2026</td>
+<td>SRV002</td>
+<td>Citra Dewi</td>
+<td>Yamaha NMAX</td>
+<td>Tune Up</td>
+<td>Andi</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>03-07-2026</td>
+<td>SRV003</td>
+<td>Dimas Putra</td>
+<td>Honda Vario</td>
+<td>Servis Ringan</td>
+<td>Rudi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>04-07-2026</td>
+<td>SRV004</td>
+<td>Eka Lestari</td>
+<td>Suzuki Satria</td>
+<td>Ganti Kampas Rem</td>
+<td>Joko</td>
+<td><span class="badge bg-danger">Menunggu</span></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>05-07-2026</td>
+<td>SRV005</td>
+<td>Fajar Hidayat</td>
+<td>Honda PCX</td>
+<td>Servis Besar</td>
+<td>Budi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>06-07-2026</td>
+<td>SRV006</td>
+<td>Gita Pramesti</td>
+<td>Yamaha Aerox</td>
+<td>Ganti Ban</td>
+<td>Andi</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>07-07-2026</td>
+<td>SRV007</td>
+<td>Hari Wijaya</td>
+<td>Honda Supra X</td>
+<td>Servis Mesin</td>
+<td>Rudi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>08-07-2026</td>
+<td>SRV008</td>
+<td>Indra Saputra</td>
+<td>Yamaha Mio</td>
+<td>Ganti Aki</td>
+<td>Joko</td>
+<td><span class="badge bg-danger">Menunggu</span></td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>09-07-2026</td>
+<td>SRV009</td>
+<td>Joko Prasetyo</td>
+<td>Honda Scoopy</td>
+<td>Servis Ringan</td>
+<td>Budi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>10-07-2026</td>
+<td>SRV010</td>
+<td>Kevin Nugraha</td>
+<td>Kawasaki Ninja</td>
+<td>Tune Up</td>
+<td>Andi</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>11-07-2026</td>
+<td>SRV011</td>
+<td>Lina Kartika</td>
+<td>Honda Genio</td>
+<td>Ganti Oli</td>
+<td>Rudi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>12-07-2026</td>
+<td>SRV012</td>
+<td>Maria Angelina</td>
+<td>Yamaha Fazzio</td>
+<td>Servis Besar</td>
+<td>Joko</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>13-07-2026</td>
+<td>SRV013</td>
+<td>Nanda Prakoso</td>
+<td>Honda CB150R</td>
+<td>Ganti Ban</td>
+<td>Budi</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>14-07-2026</td>
+<td>SRV014</td>
+<td>Olivia Putri</td>
+<td>Yamaha Lexi</td>
+<td>Servis Mesin</td>
+<td>Andi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>15-07-2026</td>
+<td>SRV015</td>
+<td>Putra Mahendra</td>
+<td>Honda ADV</td>
+<td>Ganti Kampas Rem</td>
+<td>Rudi</td>
+<td><span class="badge bg-danger">Menunggu</span></td>
+</tr>
+<tr>
+<td>16</td>
+<td>16-07-2026</td>
+<td>SRV016</td>
+<td>Rina Safitri</td>
+<td>Honda Beat Street</td>
+<td>Servis Ringan</td>
+<td>Joko</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>17</td>
+<td>17-07-2026</td>
+<td>SRV017</td>
+<td>Siti Nurhaliza</td>
+<td>Yamaha Gear</td>
+<td>Ganti Oli</td>
+<td>Budi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>18</td>
+<td>18-07-2026</td>
+<td>SRV018</td>
+<td>Tono Wijaya</td>
+<td>Honda Scoopy</td>
+<td>Servis Besar</td>
+<td>Andi</td>
+<td><span class="badge bg-warning text-dark">Proses</span></td>
+</tr>
+
+<tr>
+<td>19</td>
+<td>19-07-2026</td>
+<td>SRV019</td>
+<td>Yusuf Hidayat</td>
+<td>Yamaha NMAX</td>
+<td>Tune Up</td>
+<td>Rudi</td>
+<td><span class="badge bg-success">Selesai</span></td>
+</tr>
+
+<tr>
+<td>20</td>
+<td>20-07-2026</td>
+<td>SRV020</td>
+<td>Zahra Amelia</td>
+<td>Honda Vario 160</td>
+<td>Ganti Ban</td>
+<td>Joko</td>
+<td><span class="badge bg-danger">Menunggu</span></td>
+</tr>
+
+</tbody>
+
+<tfoot>
+<tr class="table-primary fw-bold">
+<td colspan="7" class="text-end">TOTAL DATA SERVIS</td>
+<td>152 Servis</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-4 flex-wrap">
+<p class="text-muted mb-0">Menampilkan 1-20 dari 152 data servis</p>
+
+<nav>
+<ul class="pagination mb-0">
+<li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+<li class="page-item active"><a class="page-link" href="#">1</a></li>
+<li class="page-item"><a class="page-link" href="#">2</a></li>
+<li class="page-item"><a class="page-link" href="#">3</a></li>
+<li class="page-item"><a class="page-link" href="#">Next</a></li>
+</ul>
+</nav>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const serviceCtx=document.getElementById("serviceChart");
+
+if(serviceCtx){
+new Chart(serviceCtx,{
+type:"bar",
+data:{
+labels:["Jan","Feb","Mar","Apr","Mei","Jun","Jul"],
+datasets:[{
+label:"Jumlah Servis",
+data:[78,92,105,120,132,145,152],
+backgroundColor:[
+"#2563eb",
+"#3b82f6",
+"#60a5fa",
+"#93c5fd",
+"#f59e0b",
+"#22c55e",
+"#ef4444"
+],
+borderRadius:10
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{display:false}
+},
+scales:{
+y:{
+beginAtZero:true,
+ticks:{
+stepSize:20
+}
+}
+}
+}
+});
+}
+</script>
+{% endblock %}

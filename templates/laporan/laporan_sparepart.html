@@ -1,0 +1,409 @@
+{% extends 'base.html' %}
+
+{% block title %}Laporan Sparepart | AppBengkel{% endblock %}
+{% block page_title %}Laporan Sparepart{% endblock %}
+{% block breadcrumb %}Laporan Sparepart{% endblock %}
+
+{% block content %}
+
+<div class="row g-4 mb-4">
+<div class="col-lg-3 col-md-6">
+<div class="card hover-lift">
+<div class="stat-card">
+<div>
+<h6>Total Sparepart</h6>
+<h2>285</h2>
+<small class="text-success"><i class="bi bi-arrow-up"></i>15% dari bulan lalu</small>
+</div>
+<div class="card-icon"><i class="bi bi-box-seam-fill"></i></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card green hover-lift">
+<div class="stat-card">
+<div>
+<h6>Stok Tersedia</h6>
+<h2>240</h2>
+<small class="text-success">Ready</small>
+</div>
+<div class="card-icon"><i class="bi bi-check-circle-fill"></i></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card orange hover-lift">
+<div class="stat-card">
+<div>
+<h6>Stok Menipis</h6>
+<h2>30</h2>
+<small class="text-warning">Perlu Restock</small>
+</div>
+<div class="card-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+</div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card red hover-lift">
+<div class="stat-card">
+<div>
+<h6>Stok Habis</h6>
+<h2>15</h2>
+<small class="text-danger">Kosong</small>
+</div>
+<div class="card-icon"><i class="bi bi-x-circle-fill"></i></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="row g-3">
+<div class="col-md-3">
+<label>Dari Tanggal</label>
+<input type="date" class="form-control">
+</div>
+
+<div class="col-md-3">
+<label>Sampai Tanggal</label>
+<input type="date" class="form-control">
+</div>
+
+<div class="col-md-3">
+<label>Status Stok</label>
+<select class="form-select">
+<option>Semua</option>
+<option>Tersedia</option>
+<option>Menipis</option>
+<option>Habis</option>
+</select>
+</div>
+
+<div class="col-md-3 d-grid">
+<label>&nbsp;</label>
+<button class="btn btn-primary"><i class="bi bi-search"></i> Tampilkan</button>
+</div>
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+<h4 class="fw-bold"><i class="bi bi-bar-chart-fill me-2"></i>Grafik Stok Sparepart</h4>
+
+<div class="d-flex gap-2">
+<button class="btn btn-success"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+<button class="btn btn-danger"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+<button class="btn btn-primary"><i class="bi bi-printer"></i> Print</button>
+</div>
+
+</div>
+
+<canvas id="sparepartChart" height="90"></canvas>
+
+</div>
+
+<div class="card">
+
+<h4 class="fw-bold mb-4">
+<i class="bi bi-table me-2"></i>Data Sparepart
+</h4>
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle">
+
+<thead>
+
+<tr>
+<th>No</th>
+<th>Kode</th>
+<th>Nama Sparepart</th>
+<th>Kategori</th>
+<th>Harga</th>
+<th>Stok</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+<tr>
+<td>1</td>
+<td>SP001</td>
+<td>Oli Mesin Yamalube</td>
+<td>Oli</td>
+<td>Rp75.000</td>
+<td>45</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>SP002</td>
+<td>Kampas Rem Depan</td>
+<td>Rem</td>
+<td>Rp85.000</td>
+<td>8</td>
+<td><span class="badge bg-warning text-dark">Menipis</span></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>SP003</td>
+<td>Busi NGK</td>
+<td>Mesin</td>
+<td>Rp35.000</td>
+<td>60</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>SP004</td>
+<td>Filter Udara</td>
+<td>Mesin</td>
+<td>Rp55.000</td>
+<td>20</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>SP005</td>
+<td>Aki GS Astra</td>
+<td>Kelistrikan</td>
+<td>Rp280.000</td>
+<td>4</td>
+<td><span class="badge bg-warning text-dark">Menipis</span></td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>SP006</td>
+<td>Ban Luar Michelin</td>
+<td>Ban</td>
+<td>Rp350.000</td>
+<td>12</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>SP007</td>
+<td>Ban Dalam</td>
+<td>Ban</td>
+<td>Rp45.000</td>
+<td>30</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>SP008</td>
+<td>Oli Gardan</td>
+<td>Oli</td>
+<td>Rp28.000</td>
+<td>50</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>SP009</td>
+<td>Lampu LED</td>
+<td>Listrik</td>
+<td>Rp95.000</td>
+<td>3</td>
+<td><span class="badge bg-danger">Habis</span></td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>SP010</td>
+<td>Rantai Motor</td>
+<td>Transmisi</td>
+<td>Rp175.000</td>
+<td>14</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>SP011</td>
+<td>Gear Set</td>
+<td>Transmisi</td>
+<td>Rp250.000</td>
+<td>7</td>
+<td><span class="badge bg-warning text-dark">Menipis</span></td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>SP012</td>
+<td>Kabel Gas</td>
+<td>Mesin</td>
+<td>Rp40.000</td>
+<td>18</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>SP013</td>
+<td>Kampas Kopling</td>
+<td>Mesin</td>
+<td>Rp110.000</td>
+<td>10</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>SP014</td>
+<td>Shockbreaker</td>
+<td>Suspensi</td>
+<td>Rp420.000</td>
+<td>5</td>
+<td><span class="badge bg-warning text-dark">Menipis</span></td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>SP015</td>
+<td>Velg Racing</td>
+<td>Velg</td>
+<td>Rp850.000</td>
+<td>2</td>
+<td><span class="badge bg-danger">Habis</span></td>
+</tr>
+<tr>
+<td>16</td>
+<td>SP016</td>
+<td>Bearing Roda</td>
+<td>Roda</td>
+<td>Rp65.000</td>
+<td>25</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>17</td>
+<td>SP017</td>
+<td>Seal Shock Depan</td>
+<td>Suspensi</td>
+<td>Rp40.000</td>
+<td>9</td>
+<td><span class="badge bg-warning text-dark">Menipis</span></td>
+</tr>
+
+<tr>
+<td>18</td>
+<td>SP018</td>
+<td>Klakson Motor</td>
+<td>Kelistrikan</td>
+<td>Rp55.000</td>
+<td>16</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+<tr>
+<td>19</td>
+<td>SP019</td>
+<td>Spion Universal</td>
+<td>Aksesoris</td>
+<td>Rp75.000</td>
+<td>0</td>
+<td><span class="badge bg-danger">Habis</span></td>
+</tr>
+
+<tr>
+<td>20</td>
+<td>SP020</td>
+<td>Radiator Coolant</td>
+<td>Cairan</td>
+<td>Rp50.000</td>
+<td>32</td>
+<td><span class="badge bg-success">Tersedia</span></td>
+</tr>
+
+</tbody>
+
+<tfoot>
+<tr class="table-primary fw-bold">
+<td colspan="5" class="text-end">TOTAL STOK SPAREPART</td>
+<td>285</td>
+<td><span class="badge bg-primary">285 Item</span></td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-4 flex-wrap">
+
+<p class="text-muted mb-0">Menampilkan 1-20 dari 285 data sparepart</p>
+
+<nav>
+<ul class="pagination mb-0">
+<li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+<li class="page-item active"><a class="page-link" href="#">1</a></li>
+<li class="page-item"><a class="page-link" href="#">2</a></li>
+<li class="page-item"><a class="page-link" href="#">3</a></li>
+<li class="page-item"><a class="page-link" href="#">Next</a></li>
+</ul>
+</nav>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const sparepartCtx=document.getElementById("sparepartChart");
+
+if(sparepartCtx){
+new Chart(sparepartCtx,{
+type:"bar",
+data:{
+labels:["Oli","Mesin","Rem","Ban","Kelistrikan","Suspensi","Aksesoris"],
+datasets:[{
+label:"Jumlah Stok",
+data:[95,48,20,42,19,14,47],
+backgroundColor:[
+"#2563eb",
+"#22c55e",
+"#f59e0b",
+"#ef4444",
+"#8b5cf6",
+"#06b6d4",
+"#64748b"
+],
+borderRadius:8
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{display:false}
+},
+scales:{
+y:{
+beginAtZero:true,
+ticks:{
+stepSize:20
+}
+}
+}
+}
+});
+}
+</script>
+{% endblock %}
