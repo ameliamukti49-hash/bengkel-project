@@ -1,6 +1,7 @@
 from django.urls import path
 from authentication.views.auth_views import login_view, logout_view
 from authentication.views.user_views import user_list, user_create, user_update, user_delete
+from .views.user_views import *
 
 
 urlpatterns = [

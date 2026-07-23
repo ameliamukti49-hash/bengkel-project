@@ -1,0 +1,61 @@
+{% extends 'dashboard/dashboard.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+Dashboard Mekanik
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card bg-primary text-white shadow">
+
+<div class="card-body">
+
+<h5>Work Order</h5>
+
+<h2>{{ work_order }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card bg-success text-white shadow">
+
+<div class="card-body">
+
+<h5>Selesai</h5>
+
+<h2>{{ selesai }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card bg-danger text-white shadow">
+
+<div class="card-body">
+
+<h5>Proses</h5>
+
+<h2>{{ proses }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

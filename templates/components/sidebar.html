@@ -1,43 +1,113 @@
 <div class="bg-dark text-white vh-100 p-3">
 
     <h4 class="text-center mb-4">
-        🔧 MENU
+        🚗 Bengkel
     </h4>
 
     <ul class="nav flex-column">
 
+        <!-- Dashboard -->
         <li class="nav-item mb-2">
-            <a class="nav-link text-white"
-               href="{% url 'dashboard' %}">
-                🏠 Dashboard
-            </a>
+
+            {% if request.user.role == 'ADMIN' %}
+                <a class="nav-link text-white" href="{% url 'admin_dashboard' %}">
+                    🏠 Dashboard
+                </a>
+
+            {% elif request.user.role == 'ADVISOR' %}
+                <a class="nav-link text-white" href="{% url 'advisor_dashboard' %}">
+                    🏠 Dashboard
+                </a>
+
+            {% elif request.user.role == 'MEKANIK' %}
+                <a class="nav-link text-white" href="{% url 'mekanik_dashboard' %}">
+                    🏠 Dashboard
+                </a>
+            {% endif %}
+
         </li>
 
+        <!-- Menu Administrator -->
         {% if request.user.role == 'ADMIN' %}
 
         <li class="nav-item mb-2">
-            <a class="nav-link text-white" href="#">
+            <a class="nav-link text-white" href="{% url 'user_list' %}">
                 👥 Manajemen User
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white" href="#">
+                🚗 Data Master
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white" href="#">
+                🔧 Servis
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white" href="#">
+                💰 Transaksi
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white" href="#">
+                📊 Laporan
             </a>
         </li>
 
         {% endif %}
 
-        {% if request.user.role == 'ADMIN' %}
+        <!-- Menu Service Advisor -->
+        {% if request.user.role == 'ADVISOR' %}
 
         <li class="nav-item mb-2">
-
-            <a class="nav-link text-white"
-
-            href="{% url 'user_list' %}">
-
-                👥 Manajemen User
-
+            <a class="nav-link text-white" href="#">
+                👤 Pelanggan
             </a>
-
         </li>
 
-{% endif %}
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white" href="#">
+                🚗 Kendaraan
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white" href="#">
+                📋 Work Order
+            </a>
+        </li>
+
+        {% endif %}
+
+        <!-- Menu Mekanik -->
+        {% if request.user.role == 'MEKANIK' %}
+
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white" href="#">
+                🔧 Work Order
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white" href="#">
+                ✅ Status Servis
+            </a>
+        </li>
+
+        {% endif %}
+
+        <!-- Logout -->
+        <li class="nav-item mt-4">
+            <a class="nav-link text-danger" href="{% url 'logout' %}">
+                🚪 Logout
+            </a>
+        </li>
 
     </ul>
 

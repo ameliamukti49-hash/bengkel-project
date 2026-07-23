@@ -1,0 +1,61 @@
+{% extends 'dashboard/dashboard.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+Dashboard Service Advisor
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card bg-info text-white shadow">
+
+<div class="card-body">
+
+<h5>Booking</h5>
+
+<h2>{{ jumlah_booking }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card bg-success text-white shadow">
+
+<div class="card-body">
+
+<h5>Pelanggan</h5>
+
+<h2>{{ jumlah_pelanggan }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card bg-warning shadow">
+
+<div class="card-body">
+
+<h5>Servis Hari Ini</h5>
+
+<h2>{{ servis_hari_ini }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

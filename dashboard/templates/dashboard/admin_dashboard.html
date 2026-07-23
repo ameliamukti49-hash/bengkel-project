@@ -1,0 +1,103 @@
+{% extends 'dashboard/dashboard.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        Dashboard Administrator
+    </h2>
+
+    <div class="alert alert-info">
+        <b>Username:</b> {{ request.user.username }} <br>
+        <b>Role:</b> {{ request.user.role }} <br>
+        <b>Nama:</b> {{ request.user.nama_lengkap }}
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-3">
+
+            <div class="card bg-primary text-white shadow">
+
+                <div class="card-body">
+
+                    <h5>Total User</h5>
+
+                    <h2>{{ jumlah_user }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card bg-success text-white shadow">
+
+                <div class="card-body">
+
+                    <h5>Pelanggan</h5>
+
+                    <h2>{{ jumlah_pelanggan }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card bg-warning text-dark shadow">
+
+                <div class="card-body">
+
+                    <h5>Servis</h5>
+
+                    <h2>{{ jumlah_servis }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card bg-danger text-white shadow">
+
+                <div class="card-body">
+
+                    <h5>Transaksi</h5>
+
+                    <h2>{{ jumlah_transaksi }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card mt-4 shadow">
+
+        <div class="card-header">
+
+            Aktivitas Hari Ini
+
+        </div>
+
+        <div class="card-body">
+
+            Selamat datang di Sistem Manajemen Bengkel.
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

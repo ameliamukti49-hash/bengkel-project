@@ -1,15 +1,13 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-from authentication.models import User
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import UserCreationForm
+from .models import User
+
 
 class LoginForm(AuthenticationForm):
-    username = forms.CharField(
-        label="Username",
-        widget=forms.TextInput(attrs={
-            "class": "form-control",
-            "placeholder": "Masukkan Username"
-        })
-    )
+    username = forms.CharField()
+    password = forms.CharField(widget=forms.PasswordInput)
+
 
 class UserForm(UserCreationForm):
 
@@ -26,12 +24,3 @@ class UserForm(UserCreationForm):
             "password1",
             "password2",
         ]
-
-    password = forms.CharField(
-        label="Password",
-        widget=forms.PasswordInput(attrs={
-            "class": "form-control",
-            "placeholder": "Masukkan Password",
-            "id": "password"
-        })
-    )
