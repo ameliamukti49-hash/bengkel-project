@@ -16,15 +16,27 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from django.shortcuts import redirect
-
-def home(request):
-    return redirect('login')
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
 
-    path("", include("authentication.urls")),
+    path(
+        "admin/",
+        admin.site.urls
+    ),
 
-    path("dashboard/", include("dashboard.urls")),
+    path(
+        "",
+        include("authentication.urls")
+    ),
+
+    path(
+        "dashboard/",
+        include("dashboard.urls")
+    ),
+
+    path(
+        "pelanggan/",
+        include("pelanggan.urls")
+    ),
+
 ]

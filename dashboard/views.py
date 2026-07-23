@@ -1,16 +1,43 @@
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 
+from authentication.models import User
+from pelanggan.models import Pelanggan
+
 
 @login_required
 def admin_dashboard(request):
 
+    jumlah_user = User.objects.count()
+
+    jumlah_admin = User.objects.filter(
+        role="ADMIN"
+    ).count()
+
+    jumlah_advisor = User.objects.filter(
+        role="ADVISOR"
+    ).count()
+
+    jumlah_mekanik = User.objects.filter(
+        role="MEKANIK"
+    ).count()
+
+    jumlah_pelanggan = Pelanggan.objects.count()
+
     context = {
+
         "title": "Dashboard Administrator",
-        "jumlah_user": 12,
-        "jumlah_pelanggan": 58,
-        "jumlah_servis": 23,
-        "jumlah_transaksi": 15,
+
+        "jumlah_user": jumlah_user,
+
+        "jumlah_admin": jumlah_admin,
+
+        "jumlah_advisor": jumlah_advisor,
+
+        "jumlah_mekanik": jumlah_mekanik,
+
+        "jumlah_pelanggan": jumlah_pelanggan,
+
     }
 
     return render(
@@ -24,10 +51,9 @@ def admin_dashboard(request):
 def advisor_dashboard(request):
 
     context = {
+
         "title": "Dashboard Service Advisor",
-        "jumlah_booking": 12,
-        "jumlah_pelanggan": 45,
-        "servis_hari_ini": 8,
+
     }
 
     return render(
@@ -41,10 +67,9 @@ def advisor_dashboard(request):
 def mekanik_dashboard(request):
 
     context = {
+
         "title": "Dashboard Mekanik",
-        "work_order": 5,
-        "selesai": 13,
-        "proses": 2,
+
     }
 
     return render(
