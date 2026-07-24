@@ -42,6 +42,16 @@ urlpatterns = [
     ),
 
     # ==========================
+    # CETAK PDF
+    # ==========================
+
+    path(
+        "pdf/<int:id>/",
+        views.cetak_invoice_pdf,
+        name="cetak_invoice_pdf"
+    ),
+
+    # ==========================
     # PEMBAYARAN
     # ==========================
 

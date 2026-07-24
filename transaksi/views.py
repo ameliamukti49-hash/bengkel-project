@@ -1,3 +1,7 @@
+from django.http import HttpResponse
+from reportlab.lib.units import cm
+from reportlab.pdfgen import canvas
+
 from decimal import Decimal
 
 from django.db.models import Q
@@ -252,3 +256,40 @@ def dashboard_transaksi(request):
         "transaksi/dashboard.html",
         context,
     )
+
+def cetak_invoice_pdf(request, id):
+    invoice = get_object_or_404(Invoice, id=id)
+
+    response = HttpResponse(content_type="application/pdf")
+    response["Content-Disposition"] = (
+        f'attachment; filename="Invoice_{invoice.nomor_invoice}.pdf"'
+    )
+
+    p = canvas.Canvas(response)
+
+    p.setFont("Helvetica-Bold", 16)
+    p.drawString(2 * cm, 27 * cm, "INVOICE BENGKEL")
+
+    p.setFont("Helvetica", 12)
+    p.drawString(2 * cm, 25.8 * cm, f"No Invoice : {invoice.nomor_invoice}")
+    p.drawString(2 * cm, 25.0 * cm, f"Nama       : {invoice.nama_pelanggan}")
+    p.drawString(2 * cm, 24.2 * cm, f"Plat Nomor : {invoice.plat_nomor}")
+    p.drawString(
+        2 * cm,
+        23.4 * cm,
+        f"Tanggal    : {invoice.tanggal.strftime('%d-%m-%Y')}",
+    )
+    p.drawString(
+        2 * cm,
+        22.2 * cm,
+        f"Status Pembayaran : {invoice.status}",
+    )
+
+    total = f"Rp {invoice.total:,.0f}".replace(",", ".")
+    p.setFont("Helvetica-Bold", 13)
+    p.drawString(2 * cm, 20.8 * cm, f"Total : {total}")
+
+    p.showPage()
+    p.save()
+
+    return response
