@@ -1,0 +1,27 @@
+<thead>
+    <tr>
+        <th>No</th>
+        <th>No Work Order</th>
+        <th>Pelanggan</th>
+        <th>Kendaraan</th>
+        <th>Mekanik</th>
+        <th>Status</th>
+    </tr>
+</thead>
+
+<tbody>
+{% for servis in riwayat %}
+<tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ servis.nomor_wo }}</td>
+    <td>{{ servis.booking.pelanggan }}</td>
+    <td>{{ servis.booking.kendaraan }}</td>
+    <td>{{ servis.mekanik }}</td>
+    <td>{{ servis.status }}</td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="6" class="text-center">Belum ada riwayat servis.</td>
+</tr>
+{% endfor %}
+</tbody>

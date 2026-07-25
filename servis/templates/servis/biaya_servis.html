@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+<h3>Perhitungan Biaya</h3>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Total Sparepart</th>
+
+<td>Rp {{ total_sparepart }}</td>
+
+</tr>
+
+<tr>
+
+<th>Total Jasa</th>
+
+<td>Rp {{ total_jasa }}</td>
+
+</tr>
+
+<tr class="table-success">
+
+<th>Grand Total</th>
+
+<td>
+
+<b>
+
+Rp {{ grand_total }}
+
+</b>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3>Penugasan Mekanik</h3>
+
+    <div class="card">
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th width="30%">Nomor Work Order</th>
+                    <td>{{ workorder.nomor_wo }}</td>
+                </tr>
+
+                <tr>
+                    <th>Pelanggan</th>
+                    <td>{{ workorder.booking.pelanggan }}</td>
+                </tr>
+
+                <tr>
+                    <th>Kendaraan</th>
+                    <td>{{ workorder.booking.kendaraan }}</td>
+                </tr>
+
+                <tr>
+                    <th>Mekanik</th>
+                    <td>{{ workorder.mekanik }}</td>
+                </tr>
+
+            </table>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label>Status Pengerjaan</label>
+
+                    <select name="status" class="form-control">
+
+                        <option value="Menunggu"
+                        {% if workorder.status == "Menunggu" %}selected{% endif %}>
+                        Menunggu
+                        </option>
+
+                        <option value="Diproses"
+                        {% if workorder.status == "Diproses" %}selected{% endif %}>
+                        Diproses
+                        </option>
+
+                        <option value="Menunggu Sparepart"
+                        {% if workorder.status == "Menunggu Sparepart" %}selected{% endif %}>
+                        Menunggu Sparepart
+                        </option>
+
+                        <option value="Selesai"
+                        {% if workorder.status == "Selesai" %}selected{% endif %}>
+                        Selesai
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Diagnosa</label>
+
+                    <textarea
+                        name="diagnosa"
+                        class="form-control"
+                        rows="3">{{ workorder.diagnosa }}</textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Tindakan Servis</label>
+
+                    <textarea
+                        name="tindakan"
+                        class="form-control"
+                        rows="3">{{ workorder.tindakan }}</textarea>
+
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Simpan Perubahan
+                </button>
+
+                <a href="{% url 'workorder_list' %}" class="btn btn-secondary">
+                    Kembali
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
