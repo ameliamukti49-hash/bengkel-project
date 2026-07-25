@@ -10,9 +10,6 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Invoice, Pembayaran
 from .forms import InvoiceForm, PembayaranForm
 
-from django.db.models.functions import ExtractMonth
-
-
 # ==========================================
 # UPDATE STATUS INVOICE
 # ==========================================
@@ -213,10 +210,6 @@ def hapus_pembayaran(request, id):
 
 from django.db.models import Sum
 
-
-from django.db.models import Sum
-
-
 def dashboard_transaksi(request):
     total_invoice = Invoice.objects.count()
 
@@ -293,3 +286,38 @@ def cetak_invoice_pdf(request, id):
     p.save()
 
     return response
+
+# ==========================================
+# DETAIL TRANSAKSI
+# ==========================================
+
+def detail_invoice(request, id):
+
+    invoice = get_object_or_404(
+        Invoice,
+        id=id
+    )
+
+    pembayaran = Pembayaran.objects.filter(
+        invoice=invoice
+    ).order_by("-tanggal_bayar")
+
+    total_dibayar = sum(
+        p.jumlah_bayar
+        for p in pembayaran
+    )
+
+    sisa = invoice.total - total_dibayar
+
+    context = {
+        "invoice": invoice,
+        "pembayaran": pembayaran,
+        "total_dibayar": total_dibayar,
+        "sisa": sisa,
+    }
+
+    return render(
+        request,
+        "transaksi/detail_invoice.html",
+        context,
+    )

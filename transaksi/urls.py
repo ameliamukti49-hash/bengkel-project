@@ -42,6 +42,16 @@ urlpatterns = [
     ),
 
     # ==========================
+    # DETAIL TRANSAKSI
+    # ==========================
+
+    path(
+        "detail/<int:id>/",
+        views.detail_invoice,
+        name="detail_invoice"
+    ),
+
+    # ==========================
     # CETAK PDF
     # ==========================
 

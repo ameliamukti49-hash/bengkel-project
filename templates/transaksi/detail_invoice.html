@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load rupiah %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4 class="mb-0">
+                <i class="fa-solid fa-circle-info"></i>
+                Detail Transaksi
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th width="250">Nomor Invoice</th>
+                    <td>{{ invoice.nomor_invoice }}</td>
+                </tr>
+
+                <tr>
+                    <th>Nama Pelanggan</th>
+                    <td>{{ invoice.nama_pelanggan }}</td>
+                </tr>
+
+                <tr>
+                    <th>Plat Nomor</th>
+                    <td>{{ invoice.plat_nomor }}</td>
+                </tr>
+
+                <tr>
+                    <th>Tanggal</th>
+                    <td>{{ invoice.tanggal|date:"d M Y" }}</td>
+                </tr>
+
+                <tr>
+                    <th>Total Tagihan</th>
+                    <td>{{ invoice.total|rupiah }}</td>
+                </tr>
+
+                <tr>
+                    <th>Status Pembayaran</th>
+                    <td>
+
+                        {% if invoice.status == "BELUM_BAYAR" %}
+
+                            <span class="badge bg-danger">
+                                Belum Bayar
+                            </span>
+
+                        {% elif invoice.status == "DP" %}
+
+                            <span class="badge bg-warning text-dark">
+                                DP
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success">
+                                Lunas
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+                </tr>
+
+            </table>
+
+            <hr>
+
+            <h5 class="mb-3">
+                Riwayat Pembayaran
+            </h5>
+
+            <table class="table table-striped table-bordered">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Tanggal</th>
+                        <th>Metode</th>
+                        <th>Jumlah</th>
+                        <th>Keterangan</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in pembayaran %}
+
+                    <tr>
+
+                        <td>{{ item.tanggal_bayar|date:"d M Y" }}</td>
+
+                        <td>{{ item.metode }}</td>
+
+                        <td>{{ item.jumlah_bayar|rupiah }}</td>
+
+                        <td>{{ item.keterangan }}</td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="4" class="text-center">
+
+                            Belum ada pembayaran.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <div class="row mt-4">
+
+                <div class="col-md-6">
+
+                    <div class="alert alert-success">
+
+                        <strong>Total Dibayar :</strong><br>
+
+                        {{ total_dibayar|rupiah }}
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="alert alert-danger">
+
+                        <strong>Sisa Pembayaran :</strong><br>
+
+                        {{ sisa|rupiah }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a href="{% url 'daftar_invoice' %}"
+               class="btn btn-secondary">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Kembali
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
