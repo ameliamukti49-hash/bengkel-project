@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Sparepart</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Kategori</label>
+
+        <select name="kategori" class="form-control">
+
+            {% for k in kategori %}
+
+                <option value="{{ k.id }}"
+                {% if k.id == data.kategori.id %}
+                    selected
+                {% endif %}
+                >
+                    {{ k.nama_kategori }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Nama Sparepart</label>
+
+        <input
+            type="text"
+            name="nama_sparepart"
+            class="form-control"
+            value="{{ data.nama_sparepart }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Harga</label>
+
+        <input
+            type="number"
+            name="harga"
+            class="form-control"
+            value="{{ data.harga }}">
+    </div>
+
+    <button class="btn btn-warning">
+        Update
+    </button>
+
+    <a href="{% url 'sparepart' %}" class="btn btn-secondary">
+        Kembali
+    </a>
+
+</form>
+
+{% endblock %}

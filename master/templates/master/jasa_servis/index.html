@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Data Jasa Servis</h2>
+
+    <a href="{% url 'tambah_jasa_servis' %}" class="btn btn-primary">
+        + Tambah Jasa Servis
+    </a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>No</th>
+            <th>Nama Jasa</th>
+            <th>Deskripsi</th>
+            <th>Harga</th>
+            <th width="180">Aksi</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for item in data %}
+
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ item.nama_jasa }}</td>
+            <td>{{ item.deskripsi }}</td>
+            <td>Rp {{ item.harga }}</td>
+
+            <td>
+                <a href="{% url 'edit_jasa_servis' item.id %}" class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a href="{% url 'hapus_jasa_servis' item.id %}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Yakin ingin menghapus data ini?')">
+                    Hapus
+                </a>
+            </td>
+        </tr>
+
+    {% empty %}
+
+        <tr>
+            <td colspan="5" class="text-center">
+                Belum ada data jasa servis.
+            </td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
