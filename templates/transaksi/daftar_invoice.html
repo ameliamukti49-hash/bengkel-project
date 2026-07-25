@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+{% load rupiah %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="row align-items-center mb-4">
+
+                <div class="col-md-6">
+
+                    <h2 class="fw-bold mb-0">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        Daftar Invoice
+                    </h2>
+
+                    <small class="text-muted">
+                        Data transaksi invoice pelanggan bengkel
+                    </small>
+
+                </div>
+
+                <div class="col-md-6 text-end">
+
+                    <a href="{% url 'tambah_invoice' %}" class="btn btn-primary">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Tambah Invoice
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- SEARCH -->
+            <form method="GET" class="mb-4">
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </span>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="q"
+                        placeholder="Cari Nomor Invoice, Nama Pelanggan atau Plat Nomor..."
+                        value="{{ request.GET.q }}"
+                    >
+
+                    <button class="btn btn-primary">
+
+                        Cari
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th width="60">No</th>
+                            <th>No Invoice</th>
+                            <th>Pelanggan</th>
+                            <th>Plat Nomor</th>
+                            <th>Tanggal</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th width="220">Aksi</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for invoice in invoices %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+
+                                <strong>
+
+                                    {{ invoice.nomor_invoice }}
+
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                {{ invoice.nama_pelanggan }}
+
+                            </td>
+
+                            <td>
+
+                                {{ invoice.plat_nomor }}
+
+                            </td>
+
+                            <td>
+
+                                {{ invoice.tanggal|date:"d M Y" }}
+
+                            </td>
+
+                            <td>
+
+                                <strong>
+
+                                    {{ invoice.total|rupiah }}
+
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                {% if invoice.status == "BELUM_BAYAR" %}
+
+                                    <span class="badge bg-danger">
+
+                                        Belum Bayar
+
+                                    </span>
+
+                                {% elif invoice.status == "DP" %}
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        DP
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-success">
+
+                                        Lunas
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'edit_invoice' invoice.id %}"
+                                   class="btn btn-warning btn-sm">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </a>
+
+                                <a href="{% url 'hapus_invoice' invoice.id %}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Yakin ingin menghapus invoice ini?')">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </a>
+
+                                <a href="{% url 'cetak_invoice_pdf' invoice.id %}"
+                                   class="btn btn-success btn-sm"
+                                   target="_blank">
+
+                                    <i class="fa-solid fa-print"></i>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="8" class="text-center">
+
+                                Belum ada data invoice.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
