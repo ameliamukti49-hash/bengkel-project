@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4>Detail Work Order</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th width="30%">Nomor WO</th>
+                    <td>{{ workorder.nomor_wo }}</td>
+                </tr>
+
+                <tr>
+                    <th>Pelanggan</th>
+                    <td>{{ workorder.booking.pelanggan }}</td>
+                </tr>
+
+                <tr>
+                    <th>Kendaraan</th>
+                    <td>{{ workorder.booking.kendaraan }}</td>
+                </tr>
+
+                <tr>
+                    <th>No Polisi</th>
+                    <td>{{ workorder.booking.no_polisi }}</td>
+                </tr>
+
+                <tr>
+                    <th>Keluhan</th>
+                    <td>{{ workorder.booking.keluhan }}</td>
+                </tr>
+
+                <tr>
+                    <th>Mekanik</th>
+                    <td>{{ workorder.mekanik }}</td>
+                </tr>
+
+                <tr>
+                    <th>Diagnosa</th>
+                    <td>{{ workorder.diagnosa }}</td>
+                </tr>
+
+                <tr>
+                    <th>Tindakan</th>
+                    <td>{{ workorder.tindakan }}</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                   <td>
+                        <span class="badge bg-success">
+                            {{ workorder.status }}
+                        </span>
+                    </td>
+                </tr>
+
+            </table>
+
+            <a href="{% url 'workorder_list' %}" class="btn btn-secondary">
+                Kembali
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

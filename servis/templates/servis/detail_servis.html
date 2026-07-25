@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+
+    <h3>Detail Booking Servis</h3>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Pelanggan</th>
+            <td>{{ servis.pelanggan }}</td>
+        </tr>
+
+        <tr>
+            <th>Kendaraan</th>
+            <td>{{ servis.kendaraan }}</td>
+        </tr>
+
+        <tr>
+            <th>No Polisi</th>
+            <td>{{ servis.no_polisi }}</td>
+        </tr>
+
+        <tr>
+            <th>Tanggal</th>
+            <td>{{ servis.tanggal }}</td>
+        </tr>
+
+        <tr>
+            <th>Keluhan</th>
+            <td>{{ servis.keluhan }}</td>
+        </tr>
+
+        <tr>
+            <th>Status</th>
+            <td>{{ servis.status }}</td>
+        </tr>
+    </table>
+
+    <a href="{% url 'workorder_create' servis.id %}" class="btn btn-success">
+    Buat Work Order
+    </a>
+
+    <a href="{% url 'booking_list' %}" class="btn btn-secondary">
+        Kembali
+    </a>
+
+</div>
+
+{% endblock %}

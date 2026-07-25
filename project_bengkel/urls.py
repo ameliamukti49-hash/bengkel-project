@@ -28,4 +28,9 @@ urlpatterns = [
         include("transaksi.urls")
     ),
 
+    path(
+        "servis/",
+        include("servis.urls")
+    ),
+
 ]

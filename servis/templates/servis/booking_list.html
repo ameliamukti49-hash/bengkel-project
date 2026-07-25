@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h3>Booking Servis</h3>
+
+        <a href="{% url 'booking_create' %}" class="btn btn-primary">
+            + Booking Baru
+        </a>
+
+    </div>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>No</th>
+                <th>Pelanggan</th>
+                <th>Kendaraan</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for booking in bookings %}
+
+            <tr>
+
+                <td>{{ forloop.counter }}</td>
+
+                <td>{{ booking.pelanggan }}</td>
+
+                <td>{{ booking.kendaraan }}</td>
+
+                <td>{{ booking.tanggal }}</td>
+
+                <td>{{ booking.status }}</td>
+
+                <td>
+
+                    <a href="{% url 'detail_servis' booking.id %}" class="btn btn-warning btn-sm">
+                          Detail
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
